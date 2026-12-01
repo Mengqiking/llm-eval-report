@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data:">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="reports.js"></script><script defer src="viewer.js"></script>
+<title>模型接口评测报告</title></head>
+<body>
+<header><span class="brand">Zephyr <span>/</span> 模型评测</span><a href="https://github.com/Mengqiking/llm-eval-report">查看源码 ↗</a></header>
+<main><div class="top"><div><p class="label">合成数据演示</p><h1>模型接口评测报告</h1><p>从综合分数追到单次请求，查看哪些样本进入了计算。</p></div><button id="print" type="button">打印 / 保存 PDF</button></div>
+<section class="controls"><label>当前报告<select id="current"></select></label><label>比较报告<select id="compare"></select></label></section>
+<section id="summary" aria-live="polite" class="summary"></section>
+<p id="comparison-note"></p><section class="panel"><h2>评分明细</h2><p>有效权重只分给本次已测维度。点选维度可核对样本与计算口径。</p><div class="scroll"><table><thead><tr><th>维度</th><th>得分</th><th>原始权重</th><th>有效权重</th><th>对照得分</th></tr></thead><tbody id="scores"></tbody></table></div></section>
+<section class="panel" id="evidence" tabindex="-1"><div class="evidence-head"><h2 id="metric"></h2><span class="label">计算依据</span></div><p id="method"></p><div id="records" class="scroll"></div></section>
+</main></body></html>

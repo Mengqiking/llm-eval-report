@@ -1,0 +1,15 @@
+:root {color-scheme:light; font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#182931;background:#f3f5f5}
+* {box-sizing:border-box} body {margin:0} header {padding:14px max(5vw,calc((100% - 1030px)/2));display:flex;justify-content:space-between;align-items:center;background:#152e36;color:white}
+a {color:inherit} header a {font-size:.86rem;text-underline-offset:4px}.brand {font-weight:750}.brand span {margin:0 6px;color:#86cbc4}
+main {max-width:1090px;margin:auto;padding:40px 30px}.top,.evidence-head {display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1,h2,p {margin:0} h1 {font-size:clamp(1.9rem,5vw,3.3rem);letter-spacing:-.055em} h2 {font-size:1.3rem}p {color:#516168}.label {color:#14665c;font-size:.82rem;font-weight:750}
+button,select {font:inherit}button,select,a {touch-action:manipulation}button,select {border:1px solid #aebebf;border-radius:7px;padding:7px 12px;background:white;color:#174b49;cursor:pointer}
+.controls {display:flex;gap:18px;margin:22px 0}.controls label {display:flex;align-items:center;gap:8px;font-size:.9rem}.summary {display:grid;grid-template-columns:1.3fr 1fr 1fr;margin-bottom:18px;overflow:hidden;border-radius:12px;background:#143c43;color:#fff}
+.summary div {padding:18px 22px;border-right:1px solid #416068}.summary div:last-child{border:0}.summary span,.summary small,.summary strong{display:block}.summary span,.summary small{font-size:.85rem;color:#cce0dd}.summary strong{font-size:1.8rem}
+.panel {background:white;border:1px solid #d5dedf;border-radius:12px;padding:22px;margin-bottom:18px}.panel>p {font-size:.9rem;margin:5px 0 14px}
+.scroll{overflow:auto}table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td {text-align:left;border-bottom:1px solid #dce5e5;padding:8px;font-size:.9rem}th{color:#50666b;background:#f3f7f6}tr:last-child td{border:0}
+td button{border:0;padding:3px;background:transparent;text-decoration:underline;text-underline-offset:4px}tr.active {background:#eaf6f2}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #408bba}
+@media(max-width:650px){main{padding:22px 12px}.top,.controls{align-items:flex-start;flex-direction:column}.controls{gap:8px}.summary div{padding:10px}.summary strong{font-size:1.35rem}.panel{padding:14px}th,td{padding:6px 4px}}
+@media print{header,.controls,#print{display:none}main{max-width:none;padding:0}.panel,.summary{break-inside:avoid}.summary{background:white;color:black;border:1px solid #aaa}.summary span,.summary small{color:#333}}
+
+#comparison-note:not(:empty){margin:-6px 0 16px;font-size:.9rem}
