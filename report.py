@@ -8,17 +8,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from samples import SCENARIOS, replay
-from scoring import CoreMetrics, Probe, compute_dimensions
+from scoring import FEATURE_WEIGHTS, CoreMetrics, Probe, compute_dimensions, disable_thinking_measured
 
 
 def evaluate(scenario):
     evidence = replay(scenario)
     rows = evidence["requests"]
     valid = [row for row in rows if row["status"] == 200 and row["ttft_ms"] is not None]
-    times = sorted(row["ttft_ms"] for row in valid)
+    by_latency = sorted(valid, key=lambda row: row["ttft_ms"])
+    p95_rank = math.ceil(len(by_latency) * .95)
+    p95_sample = by_latency[p95_rank - 1] if p95_rank else None
+    throughput_tokens = sum(row["input"] + row["output"] for row in valid)
     metrics = CoreMetrics(
-        ttft_p95_ms=times[math.ceil(len(times) * .95) - 1] if times else None,
-        tpm=sum(row["input"] + row["output"] for row in valid) * 60 / evidence["window_s"],
+        ttft_p95_ms=p95_sample["ttft_ms"] if p95_sample else None,
+        tpm=throughput_tokens * 60 / evidence["window_s"],
         success_rate=100 * len(valid) / len(rows),
     )
     for key, result in evidence["probes"].items():
@@ -32,6 +35,19 @@ def evaluate(scenario):
             metrics.cache_fixed_efficiency = 100 * hits / sum(row["prefix"] for row in warm)
             metrics.cache_fixed_hit_rate = 100 * hits / sum(row["prompt"] for row in warm)
             metrics.cache_fixed_req_hit_rate = 100 * sum(row["cached"] > 0 for row in warm) / len(warm)
+    measured_features = [
+        key for key in FEATURE_WEIGHTS if key != "disable_thinking" and getattr(metrics, key) is not None
+    ]
+    if disable_thinking_measured(metrics):
+        measured_features.append("disable_thinking")
+    evidence["scoring_basis"] = {
+        "accepted_requests": [row["id"] for row in valid],
+        "p95_request": p95_sample["id"] if p95_sample else None,
+        "p95_rank": p95_rank or None,
+        "throughput_tokens": throughput_tokens,
+        "feature_weights": FEATURE_WEIGHTS.copy(),
+        "measured_features": measured_features,
+    }
     dimensions = compute_dimensions(metrics, quick_mode=scenario == "quick")
     total = round(sum(d.score * d.weight for d in dimensions if d.score is not None), 1)
     return {"scenario": scenario, "label": SCENARIOS[scenario], "total": total,

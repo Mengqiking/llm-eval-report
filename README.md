@@ -8,6 +8,8 @@
 
 从原评测系统提取了五维评分、速度与吞吐锚点、能力分项评分和缺失项重归一化。另写了固定样本回放、SQLite 运行历史和静态报告浏览器。网页包含三份由同一 Python 入口导出的报告，可以切换对照、查看逐请求证据、打印当前视图或保存为 PDF。原系统中的真实渠道、在线压测、生产任务调度与部署配置均未随公开版分发。
 
+报告页提供中文和英文。选择场景后可以核对每个维度的有效权重和贡献分，点进速度可定位产生 P95 的请求，点进稳定性可单独查看限流和空流。当前报告、对照报告、维度和请求筛选条件会写入地址栏，复制链接即可复现视图。
+
 | 样例 | 能验证的行为 |
 | --- | --- |
 | 常规评测 | 已上报的零缓存值进入统计。HTTP 429 与无有效输出的 HTTP 200 分别保留在请求表中。 |
@@ -32,6 +34,8 @@ python3 -m unittest discover -s tests -v
 python3 export_site.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
+
+本地预览时可直接打开[英文的标准与快速对照](http://127.0.0.1:8000/?lang=en&report=standard&compare=quick&metric=cache)，或[只看未计入的请求](http://127.0.0.1:8000/?lang=en&report=standard&compare=none&metric=stability&filter=excluded)。
 
 [评分核心](scoring.py) · [回放、聚合与归档](report.py) · [回归测试](tests/test_report.py)
 

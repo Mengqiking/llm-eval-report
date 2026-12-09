@@ -167,6 +167,37 @@ const reports = [
         "stream_support": 100,
         "long_context": 50,
         "video_input": null
+      },
+      "scoring_basis": {
+        "accepted_requests": [
+          "S-01",
+          "S-02",
+          "S-03",
+          "S-04",
+          "S-05",
+          "S-06",
+          "S-08",
+          "S-09",
+          "S-10",
+          "S-11"
+        ],
+        "p95_request": "S-11",
+        "p95_rank": 10,
+        "throughput_tokens": 6639,
+        "feature_weights": {
+          "tool_call": 30.0,
+          "video_input": 15.0,
+          "multi_turn": 15.0,
+          "long_context": 15.0,
+          "stream_support": 15.0,
+          "disable_thinking": 10.0
+        },
+        "measured_features": [
+          "tool_call",
+          "multi_turn",
+          "long_context",
+          "stream_support"
+        ]
       }
     }
   },
@@ -313,6 +344,37 @@ const reports = [
         "stream_support": 100,
         "long_context": 50,
         "video_input": null
+      },
+      "scoring_basis": {
+        "accepted_requests": [
+          "S-01",
+          "S-02",
+          "S-03",
+          "S-04",
+          "S-05",
+          "S-06",
+          "S-08",
+          "S-09",
+          "S-10",
+          "S-11"
+        ],
+        "p95_request": "S-11",
+        "p95_rank": 10,
+        "throughput_tokens": 6639,
+        "feature_weights": {
+          "tool_call": 30.0,
+          "video_input": 15.0,
+          "multi_turn": 15.0,
+          "long_context": 15.0,
+          "stream_support": 15.0,
+          "disable_thinking": 10.0
+        },
+        "measured_features": [
+          "tool_call",
+          "multi_turn",
+          "long_context",
+          "stream_support"
+        ]
       }
     }
   },
@@ -484,6 +546,37 @@ const reports = [
         "stream_support": 100,
         "long_context": 50,
         "video_input": null
+      },
+      "scoring_basis": {
+        "accepted_requests": [
+          "S-01",
+          "S-02",
+          "S-03",
+          "S-04",
+          "S-05",
+          "S-06",
+          "S-08",
+          "S-09",
+          "S-10",
+          "S-11"
+        ],
+        "p95_request": "S-11",
+        "p95_rank": 10,
+        "throughput_tokens": 6639,
+        "feature_weights": {
+          "tool_call": 30.0,
+          "video_input": 15.0,
+          "multi_turn": 15.0,
+          "long_context": 15.0,
+          "stream_support": 15.0,
+          "disable_thinking": 10.0
+        },
+        "measured_features": [
+          "tool_call",
+          "multi_turn",
+          "long_context",
+          "stream_support"
+        ]
       }
     }
   }

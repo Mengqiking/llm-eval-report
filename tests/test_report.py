@@ -23,6 +23,16 @@ class ReportTests(unittest.TestCase):
         dims = compute_dimensions(CoreMetrics(cache_fixed_efficiency=0))
         self.assertEqual((dims[2].score,dims[2].weight), (0,1))
 
+    def test_report_evidence_traces_measured_score(self):
+        report = evaluate("standard")
+        basis = report["evidence"]["scoring_basis"]
+        self.assertEqual(len(basis["accepted_requests"]), report["valid"])
+        self.assertNotIn("S-07", basis["accepted_requests"])
+        self.assertNotIn("S-12", basis["accepted_requests"])
+        self.assertEqual((basis["p95_request"], basis["p95_rank"]), ("S-11", 10))
+        weighted_probes = set(basis["measured_features"])
+        self.assertEqual(weighted_probes, {"tool_call", "multi_turn", "stream_support", "long_context"})
+
     def test_history(self):
         with sqlite3.connect(":memory:") as db:
             first, a = store_run(db, "standard")
